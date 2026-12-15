@@ -56,6 +56,7 @@ Tuliskan setiap kode, model, dataset, atau bantuan AI yang dipakai beserta sumbe
 
 | Yang dipakai | Sumber | Dipakai untuk |
 | --- | --- | --- |
-| Model pralatih DRUNet (`drunet_color.pth`) | Zhang et al. (IEEE TPAMI 2021) via pustaka [DeepInverse (`deepinv`)](https://github.com/deepinv/deepinv), lisensi BSD-3-Clause | Inferensi restorasi citra metode modern (`03_metode_modern.ipynb`) |
+| Model pralatih DRUNet (`drunet_color.pth`) | Zhang dkk. (IEEE TPAMI 2021) via pustaka [DeepInverse (`deepinv`)](https://github.com/deepinv/deepinv), lisensi BSD-3-Clause | Inferensi restorasi citra metode modern (`03_metode_modern.ipynb`) |
 | Dataset DIV2K (`DIV2K_train_HR`) | Agustsson & Timofte (CVPRW 2017) | Data citra bersih tambahan |
 | OpenCV (`cv2.fastNlMeansDenoisingColored`, `cv2.bilateralFilter`) | [OpenCV](https://opencv.org/) (Lisensi Apache 2.0) | Implementasi metode klasik 1 dan 2 (`02_metode_klasik.ipynb`) |
+| Google Gemini | [Google Gemini](https://gemini.google.com/) | Bantuan perancangan kode inferensi DRUNet dengan *tiling*, debugging, dan penyusunan dokumentasi |
