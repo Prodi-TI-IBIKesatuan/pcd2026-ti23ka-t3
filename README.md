@@ -36,9 +36,9 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 
 | Metode | Jenis | PSNR | SSIM |
 | --- | --- | --- | --- |
-| [isi: nama metode klasik 1] | klasik | [isi] | [isi] |
-| [isi: nama metode klasik 2] | klasik | [isi] | [isi] |
-| [isi: nama model] | modern | [isi] | [isi] |
+| Non-Local Means (NLM) | klasik | 26.597 | 0.692 |
+| Bilateral Filter | klasik | 28.676 | 0.708 |
+| DRUNet | modern | 32.570 | 0.882 |
 
 - **Uji ablasi:** [isi: parameter atau langkah yang diubah, dan pengaruhnya pada metrik]
 - **Kasus gagal:** [isi: minimal 3 contoh dan penyebabnya, gambar di outputs/figures/]
@@ -56,4 +56,6 @@ Tuliskan setiap kode, model, dataset, atau bantuan AI yang dipakai beserta sumbe
 
 | Yang dipakai | Sumber | Dipakai untuk |
 | --- | --- | --- |
-| [isi] | [isi] | [isi] |
+| Model pralatih DRUNet (`drunet_color.pth`) | Zhang et al. (IEEE TPAMI 2021) via pustaka [DeepInverse (`deepinv`)](https://github.com/deepinv/deepinv), lisensi BSD-3-Clause | Inferensi restorasi citra metode modern (`03_metode_modern.ipynb`) |
+| Dataset DIV2K (`DIV2K_train_HR`) | Agustsson & Timofte (CVPRW 2017) | Data citra bersih tambahan |
+| OpenCV (`cv2.fastNlMeansDenoisingColored`, `cv2.bilateralFilter`) | [OpenCV](https://opencv.org/) (Lisensi Apache 2.0) | Implementasi metode klasik 1 dan 2 (`02_metode_klasik.ipynb`) |
