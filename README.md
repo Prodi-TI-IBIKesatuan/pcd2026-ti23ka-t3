@@ -22,13 +22,10 @@ Memulihkan citra yang rusak oleh noise, blur, atau artefak kompresi JPEG. Anggot
 - Jumlah citra: [250]
 - Foto sendiri: [66]
 - Sumber data tambahan dan lisensinya: [DIV2K (DIVerse 2K Resolution Dataset) subset DIV2K_train_HR]
-- Langkah preprocessing: [Alasan langkah preprocessing:]
-
-[a) Degradasi Gaussian Noise (sigma=25, seed tetap mulai dari 42): Dilakukan untuk membuat citra rusak sintetis secara konsisten dan dapat direproduksi (reproducible) sebagai pasangan uji bagi citra bersih (ground truth).]
-
-[b) Pencocokan pasangan citra (ambil_pasangan_citra): Memastikan setiap citra bersih dipasangkan dengan citra rusak yang tepat berdasarkan penamaan berkas dan anotasi.csv.]
-
-[c) Resize sisi terpanjang maks 1024 px (ubah_ukuran_maks): Dilakukan khusus untuk visualisasi perbandingan sebelum–sesudah agar ukuran berkas gambar tetap ringan dan memenuhi batas pengecekan otomatis GitHub (<10MB).]
+- Langkah preprocessing: 
+  1. **Degradasi Gaussian Noise (sigma=25, seed tetap mulai dari 42):** Dilakukan untuk menghasilkan citra rusak sintetis secara konsisten dan dapat direproduksi (*reproducible*) sebagai pasangan uji bagi citra bersih (*ground truth*).
+  2. **Pencocokan pasangan citra (`ambil_pasangan_citra`):** Memastikan setiap citra bersih dipasangkan dengan citra rusak yang tepat berdasarkan penamaan berkas dan `anotasi.csv`.
+  3. **Resize sisi terpanjang maksimal 1024 px (`ubah_ukuran_maks`):** Dilakukan khusus untuk visualisasi perbandingan sebelum dan sesudah restorasi agar ukuran berkas gambar tetap ringan dan memenuhi batas pengecekan otomatis GitHub (kurang dari 10 MB).
 
 Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.md). Contoh sebelum–sesudah ada di [outputs/figures/](outputs/figures/).
 
@@ -40,9 +37,27 @@ Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.
 | Bilateral Filter | klasik | 28.676 | 0.708 |
 | DRUNet | modern | 32.570 | 0.882 |
 
-- **Uji ablasi:** [isi: parameter atau langkah yang diubah, dan pengaruhnya pada metrik]
-- **Kasus gagal:** [isi: minimal 3 contoh dan penyebabnya, gambar di outputs/figures/]
-- **Kesimpulan:** [isi: metode mana yang terbaik untuk lingkup kami dan mengapa]
+- **Uji ablasi:** Uji ablasi dilakukan dengan mengubah parameter tingkat Gaussian Noise (sigma) pada metode DRUNet, yaitu sigma 15, 25, dan 35. Pengujian dilakukan terhadap 250 citra menggunakan metrik PSNR dan SSIM.
+
+  | Sigma | PSNR | SSIM |
+  | --- | ---: | ---: |
+  | 15 | 25.149 | 0.511 |
+  | 25 | 32.570 | 0.882 |
+  | 35 | 31.351 | 0.848 |
+
+  Hasil pengujian menunjukkan bahwa sigma 25 memperoleh nilai PSNR dan SSIM tertinggi. Dengan demikian, sigma 25 menjadi parameter terbaik dari ketiga pengaturan yang diuji.
+
+- **Kasus gagal:** Berdasarkan evaluasi menggunakan DRUNet dengan sigma 25, ditemukan tiga citra dengan nilai SSIM terendah sebagai berikut:
+
+  | Citra | PSNR | SSIM |
+  | --- | ---: | ---: |
+  | `rusak_095_noise.png` | 28.538 | 0.339 |
+  | `rusak_086_noise.png` | 28.488 | 0.393 |
+  | `rusak_152_noise.png` | 29.112 | 0.498 |
+
+  Ketiga citra tersebut menunjukkan bahwa hasil restorasi masih memiliki perbedaan struktur atau pola visual terhadap citra referensi. Nilai SSIM yang rendah menunjukkan bahwa kesamaan struktural hasil restorasi belum optimal. Ketiganya dicatat sebagai kasus dengan performa restorasi terendah berdasarkan metrik SSIM.
+
+- **Kesimpulan:** Berdasarkan pengujian terhadap 250 citra, DRUNet merupakan metode terbaik dibandingkan Non-Local Means (NLM) dan Bilateral Filter. DRUNet memperoleh PSNR sebesar 32.570 dB dan SSIM sebesar 0.882, lebih tinggi dibandingkan kedua metode klasik. Hasil uji ablasi juga menunjukkan bahwa parameter sigma 25 memberikan performa terbaik. Oleh karena itu, DRUNet dengan sigma 25 dipilih sebagai metode terbaik untuk restorasi citra dengan degradasi Gaussian Noise pada lingkup proyek ini.
 
 ## Demo
 
